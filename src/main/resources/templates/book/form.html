@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments :: head('Sách')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('books')}"></nav>
+<div class="container" style="max-width: 700px">
+    <h2 th:text="${book.id == null} ? 'Thêm sách' : 'Sửa sách'">Sách</h2>
+
+    <form th:action="@{/books/save}" th:object="${book}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="mb-3">
+            <label class="form-label">Tiêu đề</label>
+            <input type="text" class="form-control" th:field="*{title}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{title}"></div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Nhà xuất bản (author_id)</label>
+                <select class="form-select" th:field="*{publisher.id}">
+                    <option value="">-- Không chọn --</option>
+                    <option th:each="p : ${publishers}" th:value="${p.id}" th:text="${p.name}"></option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Thể loại</label>
+                <select class="form-select" th:field="*{category.id}">
+                    <option value="">-- Không chọn --</option>
+                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Số lượng</label>
+                <input type="number" min="0" class="form-control" th:field="*{quantity}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{quantity}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Giá (đ)</label>
+                <input type="number" min="0" step="any" class="form-control" th:field="*{price}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{price}"></div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Lưu</button>
+        <a class="btn btn-secondary" th:href="@{/books}">Huỷ</a>
+    </form>
+</div>
+</body>
+</html>
